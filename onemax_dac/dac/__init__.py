@@ -1,4 +1,8 @@
 from onemax_dac.dac.policy import QNetwork
+
+from onemax_dac.dac.policy import Actor
+from onemax_dac.dac.policy import Critic
+
 from onemax_dac.dac.logger import Logger
 from onemax_dac.dac.buffer import ReplayBuffer
 from onemax_dac.dac.eval import (
@@ -8,6 +12,10 @@ from onemax_dac.dac.eval import (
     get_theory_policy,
 )
 from onemax_dac.dac.agent import Agent
+
+from onemax_dac.dac.agent_ddpg import Agent_DDPG
+
+
 from onemax_dac.dac.utils import (
     get_time_str,
     seed_everything,

@@ -57,7 +57,7 @@ def parse_args():
         help="Training accelerator",
     )
     parser.add_argument(
-        "--num_workers", type=int, default=1, help="Number of workers for data loading"
+        "--num_workers", type=int, default=10, help="Number of workers for data loading"
     )
     parser.add_argument("--wandb", action="store_true", help="Enable logging to Weights & Biases")
     parser.add_argument("--seed", type=int, default=0, help="Random seed")
@@ -105,7 +105,7 @@ def parse_args():
     parser.add_argument(
         "--action_choices", type=int, nargs="+", default=[], help="List of possible action choices"
     )
-    parser.add_argument("--reward_choice", type=str, default="shifting", help="Reward choice type")
+    parser.add_argument("--reward_choice", type=str, default="scaling_shifting", help="Reward choice type")
     parser.add_argument(
         "--init_obj_rate", type=none_or_str, default=0.5, help="Initial object value"
     )

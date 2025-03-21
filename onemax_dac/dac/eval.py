@@ -36,8 +36,14 @@ def evaluate_policy(
             device=device,
         )
         with torch.no_grad():
-            q_values = net(all_states)
-        action_indices = q_values.argmax(dim=1).cpu().numpy().tolist()
+            q_values = net(all_states).squeeze(1)
+
+        action_indices = q_values.cpu().numpy().astype(int).tolist()
+
+        print("action_indices")
+        print(action_indices)
+
+
     else:
         action_indices = np.random.choice(
             np.arange(len(env.action_choices)),

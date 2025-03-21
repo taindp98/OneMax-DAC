@@ -254,6 +254,8 @@ class OneMax(BinaryProblem):
         self.rng = rng
         self.reward_choice = reward_choice
 
+
+
         if self.init_obj is None:
             super(OneMax, self).__init__(n=self.n, rng=self.rng)
         else:
@@ -335,6 +337,7 @@ class OneMax(BinaryProblem):
 
         """
         fitness_before_update = self.eval()
+
 
         lambda_ = self.action_choices[action_index]
         mutation_rate = np.float64(lambda_ / self.n)
